@@ -1,0 +1,81 @@
+.page-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.form-card {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+
+  .card-header-row {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+    .back-btn { background-color: #f5f5f5; color: #555; }
+    h1 { margin: 0; font-size: 24px; font-weight: 500; }
+  }
+}
+
+// Resumo do Topo
+.info-section {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+
+  .info-item {
+    display: flex; flex-direction: column; font-size: 14px; color: #555;
+    strong { color: #3f51b5; font-size: 16px; margin-bottom: 4px; }
+    .text-muted { color: #888; font-weight: 400; }
+  }
+}
+
+// Grid Form
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.col-full { grid-column: 1 / -1; }
+
+// Estilo do Total
+.total-display {
+  display: flex; flex-direction: column; justify-content: center; padding: 0 16px;
+  background-color: #e8eaf6; border: 1px solid #c5cae9; border-radius: 12px; height: 56px;
+  small { color: #5c6bc0; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+  .value { color: #3f51b5; font-weight: 700; font-size: 18px; }
+}
+
+// --- ESTILIZAÇÃO GLOBAL DOS CAMPOS (Essencial para não ficar em branco) ---
+::ng-deep {
+  .mat-mdc-text-field-wrapper {
+    border: 1px solid #ccc !important;
+    border-radius: 12px !important;
+    background-color: white;
+    padding: 0 16px !important;
+    height: 56px;
+    display: flex; align-items: center;
+  }
+  
+  // Remove bordas padrão
+  .mat-mdc-form-field-icon-prefix, .mat-mdc-form-field-icon-suffix, 
+  .mdc-notched-outline__leading, .mdc-notched-outline__notch, 
+  .mdc-notched-outline__trailing { border: none !important; }
+  
+  .mat-mdc-form-field-focus-overlay { opacity: 0 !important; }
+  
+  // Ajusta Label
+  .mat-mdc-floating-label { top: 24px !important; background-color: white; padding: 0 4px; }
+
+  // Estilo ReadOnly (Cinza)
+  .read-only-field .mat-mdc-text-field-wrapper {
+    background-color: #e9ecef !important;
+    border: 1px solid transparent !important;
+  }
+}
+
+.actions { display: flex; justify-content: flex-end; margin-top: 32px; }

@@ -1,0 +1,29 @@
+/* src/styles.scss */
+@use '@angular/material' as mat;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f7fa; /* Garante que o fundo não fique branco ao rolar */
+}
+
+/* Personaliza a altura dos inputs do material para ficarem mais modernos */
+.mat-mdc-form-field-subscript-wrapper {
+  // Ajuste fino para o erro não ocupar muito espaço quando não existe
+  height: 20px;
+}
+
+.cdk-overlay-pane {
+  .mat-datepicker-content,
+  .mat-mdc-select-panel,
+  .mat-mdc-menu-panel {
+    background-color: white !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    border-radius: 12px !important;
+  }
+}
+
+.mat-calendar-body-cell-content {
+  color: #333 !important;
+}

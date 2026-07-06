@@ -1,0 +1,95 @@
+<div class="page-container">
+  <mat-card class="form-card">
+    
+    <div class="card-header-row">
+      <button mat-icon-button routerLink="/locacoes/gerenciar" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Confirmar Devolução</h1>
+    </div>
+
+    @if (locacao(); as loc) {
+      
+      <div class="info-section">
+        <div class="info-item">
+          <strong>Veículo</strong>
+          {{ loc.veiculo.descricao }} <br>
+          <span class="text-muted">({{ loc.veiculo.placa }})</span>
+        </div>
+        <div class="info-item">
+          <strong>Retirada</strong>
+          {{ loc.dataRetirada | date:'dd/MM/yyyy HH:mm' }}
+        </div>
+        <div class="info-item">
+          <strong>Km Inicial</strong>
+          {{ loc.veiculo.quilometragem | number:'1.0-0' }} km
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        
+        <div class="grid-layout">
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Data da Devolução</mat-label>
+            
+            <input matInput 
+                  [matDatepicker]="picker" 
+                  formControlName="dataEntrega"
+                  (dateChange)="calcularTotal()"> <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+
+            @if (form.get('dataEntrega')?.hasError('required')) {
+              <mat-error>A data de devolução é obrigatória.</mat-error>
+            }
+            
+            @if (form.get('dataEntrega')?.hasError('dataInvalida')) {
+              <mat-error>
+                A data deve ser posterior à retirada 
+                ({{ locacao()?.dataRetirada | date:'dd/MM/yyyy' }}).
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <div class="total-display">
+            <small>Total Final ({{ diasCalculados() }} dias)</small>
+            <span class="value">{{ valorTotalCalculado() | currency:'BRL' }}</span>
+          </div>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Quilometragem Atual (Km)</mat-label>
+            <input matInput type="number" formControlName="quilometragemAtual" 
+                   placeholder="Ex: {{ loc.veiculo.quilometragem + 10 }}">
+            <mat-icon matSuffix>speed</mat-icon>
+            
+            @if (form.get('quilometragemAtual')?.hasError('quilometragemInvalida')) {
+              <mat-error>A KM deve ser maior que a inicial.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="read-only-field">
+            <mat-label>Cupom Utilizado</mat-label>
+            <input matInput 
+                   [value]="loc.cupom?.codigo || 'Nenhum'" 
+                   readonly>
+            <mat-icon matSuffix>sell</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="col-full">
+            <mat-label>Observações / Vistoria</mat-label>
+            <textarea matInput formControlName="observacao" rows="3"></textarea>
+          </mat-form-field>
+
+        </div>
+
+        <div class="actions">
+          <button mat-flat-button color="primary" type="submit" [disabled]="loading()">
+            CONFIRMAR DEVOLUÇÃO
+          </button>
+        </div>
+
+      </form>
+    }
+
+  </mat-card>
+</div>

@@ -1,0 +1,126 @@
+.page-container {
+  max-width: 900px; // Mesma largura do Perfil
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.confirm-card {
+  padding: 40px;
+  border-radius: 20px; // Arredondamento do card
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+
+  // --- CABEÇALHO (Igual ao Perfil) ---
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+
+    .back-btn {
+      color: #555;
+      background-color: #f5f5f5;
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: #e0e0e0;
+        color: #000;
+      }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 500;
+      color: #333;
+    }
+  }
+}
+
+// Títulos das seções (Azul suave)
+h3 {
+  font-size: 18px;
+  color: #3f51b5;
+  margin-bottom: 20px;
+  font-weight: 500;
+  margin-top: 0;
+}
+
+.mt-section { margin-top: 40px; }
+
+// --- GRID LAYOUT (Igual ao Perfil) ---
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr; // 2 colunas
+  gap: 24px; // Espaçamento generoso
+}
+
+// Classe para ocupar linha inteira
+.col-full { grid-column: 1 / -1; }
+
+
+// ====================================================================
+// O SEGREDO DO VISUAL "MEUS DADOS" ESTÁ AQUI
+// ====================================================================
+::ng-deep {
+
+  // 1. Matar a borda padrão do Material (as linhas pretas feias)
+  .mat-mdc-form-field-icon-prefix,
+  .mat-mdc-form-field-icon-suffix,
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+      border: none !important;
+      border-right: none !important;
+  }
+
+  // 2. Criar a NOSSA borda arredondada e limpa
+  .mat-mdc-text-field-wrapper {
+    border: 1px solid #ccc !important; // Borda cinza suave
+    border-radius: 12px !important;    // Cantos bem redondos
+    background-color: white;           // Fundo branco
+    padding: 0 16px !important;        // Espaço interno para o texto não colar
+    height: 56px;                      // Altura fixa robusta
+    display: flex;
+    align-items: center;
+  }
+
+  // 3. Ajustar o label flutuante para não quebrar
+  .mat-mdc-floating-label {
+    top: 24px !important;
+    background-color: white; // Fundo branco para cobrir a linha se precisar
+    padding: 0 4px;
+  }
+
+  // 4. Remover linha de foco inferior
+  .mat-mdc-form-field-focus-overlay { opacity: 0 !important; }
+
+  // 5. Estilo específico para campos cinzas (se quiser usar a classe .gray-field)
+  .gray-field .mat-mdc-text-field-wrapper {
+    background-color: #f0f0f0 !important; // Cinza igual ao CPF do perfil
+    border: none !important;
+  }
+}
+
+// Botão de Ação
+.actions {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+
+  button {
+    min-width: 200px;
+    height: 50px;
+    font-size: 16px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .confirm-card { padding: 24px; }
+}

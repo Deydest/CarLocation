@@ -1,0 +1,35 @@
+<div class="page-container">
+
+  <div class="header-row">
+    <button mat-icon-button routerLink="/home" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Alugar Veículo</h1>
+  </div>
+
+  <div class="grid-catalogo">
+    @for (carro of veiculosDisponiveis(); track carro.id) {
+      <div class="car-card">
+        <div class="img-wrapper">
+          <img [src]="carro.foto" alt="Foto do veículo"
+               onerror="this.src='assets/sem-foto.png'">
+        </div>
+
+        <div class="car-info">
+          <h3>{{ carro.descricao }}</h3>
+
+          <div class="price-row">
+            <span>Diária:</span>
+            <span class="value">{{ carro.valorDiaria | currency:'BRL' }}</span>
+          </div>
+
+          <button mat-stroked-button class="alugar-btn"
+                  [routerLink]="['/locacoes/confirmar', carro.id]">
+            Alugar
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>

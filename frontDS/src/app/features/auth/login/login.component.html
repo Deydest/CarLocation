@@ -1,0 +1,57 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+
+    <mat-card-header>
+      <mat-card-title>Bem-vindo</mat-card-title>
+      <mat-card-subtitle>Acesse sua conta para continuar</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>CPF</mat-label>
+          <input matInput formControlName="cpf" placeholder="000.000.000-00" appCpfMask maxlength="14">
+          <mat-icon matPrefix>person</mat-icon>
+          @if (form.get('cpf')?.hasError('required')) {
+            <mat-error>O CPF é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Senha</mat-label>
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="senha">
+          <mat-icon matPrefix>lock</mat-icon>
+
+          <button type="button" mat-icon-button matSuffix (click)="togglePassword($event)" tabindex="-1">
+              <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+
+          @if (form.get('senha')?.hasError('required')) {
+            <mat-error>A senha é obrigatória</mat-error>
+          }
+
+          @if (form.get('senha')?.hasError('minlength')) {
+            <mat-error>A senha deve ter no mínimo 6 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading()">
+            @if (loading()) {
+              <span class="loading-spinner">Aguarde...</span>
+            } @else {
+              ENTRAR
+            }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer>
+      <p>Não tem conta? <a routerLink="/register">Cadastre-se aqui</a></p>
+    </mat-card-footer>
+
+  </mat-card>
+</div>

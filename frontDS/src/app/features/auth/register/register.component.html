@@ -1,0 +1,56 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+
+    <mat-card-header>
+      <mat-card-title>Crie sua conta</mat-card-title>
+      <mat-card-subtitle>Preencha os dados abaixo</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome Completo</mat-label>
+          <input matInput formControlName="nome" placeholder="Ex: João Silva">
+          <mat-icon matPrefix>badge</mat-icon>
+          @if (form.get('nome')?.hasError('required')) {
+            <mat-error>Nome é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>CPF</mat-label>
+          <input matInput formControlName="cpf" placeholder="000.000.000-00" appCpfMask maxlength="14">
+          <mat-icon matPrefix>subtitles</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Telefone</mat-label>
+          <input matInput formControlName="telefone" placeholder="(00) 00000-0000">
+          <mat-icon matPrefix>phone</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Senha</mat-label>
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="senha">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix (click)="hidePassword.set(!hidePassword())">
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading()">
+             @if (loading()) { Cadastrando... } @else { CADASTRAR }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer>
+      <p>Já tem conta? <a routerLink="/login">Faça login</a></p>
+    </mat-card-footer>
+
+  </mat-card>
+</div>

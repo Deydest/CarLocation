@@ -1,0 +1,100 @@
+<div class="page-container">
+
+  <div class="header-row">
+    <div class="title-group">
+      <button mat-icon-button routerLink="/home" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <mat-icon class="page-icon">fact_check</mat-icon>
+      <h1>Gerenciar Locações</h1>
+    </div>
+  </div>
+
+  <mat-card class="table-card">
+
+    @if (locacaoService.todasLocacoes().length === 0) {
+      <div class="empty-state">
+        <mat-icon>check_circle_outline</mat-icon>
+        <p>Nenhuma locação em andamento no momento.</p>
+      </div>
+    } @else {
+
+      <table mat-table [dataSource]="locacaoService.todasLocacoes()">
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef> # </th>
+          <td mat-cell *matCellDef="let loc"> {{ loc.id }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="cliente">
+          <th mat-header-cell *matHeaderCellDef> Cliente </th>
+          <td mat-cell *matCellDef="let loc">
+            <div class="info-cell">
+              <strong>{{ loc.cliente?.nome || 'Desconhecido' }}</strong>
+              <small>{{ loc.cliente?.cpf | cpfMask }}</small>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="veiculo">
+          <th mat-header-cell *matHeaderCellDef> Veículo </th>
+          <td mat-cell *matCellDef="let loc">
+            <div class="info-cell">
+              <span>{{ loc.veiculo.descricao }}</span>
+              <small class="placa">{{ loc.veiculo.placa }}</small>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="retirada">
+          <th mat-header-cell *matHeaderCellDef> Retirada </th>
+          <td mat-cell *matCellDef="let loc">
+            {{ loc.dataRetirada | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="dataEntrega">
+            <th mat-header-cell *matHeaderCellDef> Devolução </th>
+            <td mat-cell *matCellDef="let loc">
+                @if (loc.dataEntrega) {
+                    <span class="status-finalizada">{{ loc.dataEntrega | date:'dd/MM/yyyy' }}</span>
+                } @else {
+                    <span class="status-open">Em Aberto</span>
+                }
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef> Status </th>
+            <td mat-cell *matCellDef="let loc">
+                @if (loc.dataEntrega) {
+                    <span class="badge finalizada">FINALIZADA</span>
+                } @else {
+                    <span class="badge andamento">ATIVA</span>
+                }
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+            <th mat-header-cell *matHeaderCellDef> Ações </th>
+            <td mat-cell *matCellDef="let loc">
+                @if (!loc.dataEntrega) {
+                    <button mat-stroked-button color="primary" [routerLink]="['/locacoes/finalizar', loc.id]">
+                        <mat-icon>assignment_return</mat-icon> FINALIZAR
+                    </button>
+                } @else {
+                    <button mat-stroked-button class="view-btn" [routerLink]="['/locacoes/finalizar', loc.id]">
+                        <mat-icon>visibility</mat-icon> VISUALIZAR
+                    </button>
+                }
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="{'finalized-row': row.dataEntrega !== null}"></tr>
+        </table>
+
+    }
+  </mat-card>
+</div>

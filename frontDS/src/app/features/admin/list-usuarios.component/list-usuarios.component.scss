@@ -1,0 +1,85 @@
+.page-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .back-btn {
+      color: #555;
+      background-color: #f5f5f5;
+      transition: all 0.2s;
+      &:hover { background-color: #e0e0e0; color: #000; }
+    }
+
+    .page-icon {
+      font-size: 32px; width: 32px; height: 32px; color: #3f51b5;
+    }
+
+    h1 { margin: 0; font-size: 24px; font-weight: 500; color: #333; }
+  }
+}
+
+.table-card {
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+
+table {
+  width: 100%;
+
+  th {
+    background-color: #fafafa;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+  }
+
+  td {
+    font-size: 14px;
+    color: #333;
+  }
+
+  // Destaque para o nome (Negrito suave)
+  .nome-cell {
+    font-weight: 500;
+  }
+}
+
+// --- ESTILO DOS BADGES (Igual à imagem) ---
+.badge {
+  padding: 6px 16px;
+  border-radius: 6px; // Bordas levemente arredondadas (como botões retangulares)
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
+  min-width: 100px;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.2); // Sombra suave para dar relevo (igual imagem)
+  border: 1px solid rgba(0,0,0,0.1);
+
+  // Estilo para Funcionário (Verde)
+  &.funcionario {
+    background-color: #81c784; // Verde pastel
+    color: #1b5e20; // Verde escuro texto
+    border-color: #66bb6a;
+  }
+
+  // Estilo para Cliente (Vermelho)
+  &.cliente {
+    background-color: #e57373; // Vermelho pastel
+    color: #fff; // Texto branco para contraste
+    border-color: #ef5350;
+  }
+}

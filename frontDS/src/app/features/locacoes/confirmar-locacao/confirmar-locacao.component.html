@@ -1,0 +1,80 @@
+<div class="page-container">
+  <mat-card class="confirm-card">
+
+    <div class="card-header-row">
+      <button mat-icon-button routerLink="/locacoes/nova" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Confirmar Locação</h1>
+    </div>
+
+    @if (veiculo(); as v) {
+
+      <h3>Dados do Cliente</h3>
+      <div class="grid-layout">
+
+        <mat-form-field appearance="outline" class="gray-field">
+          <mat-label>Nome</mat-label>
+          <input matInput [value]="authService.currentUser()?.nome" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="gray-field">
+          <mat-label>CPF</mat-label>
+          <input matInput [value]="authService.currentUser()?.cpf | cpfMask" readonly>
+        </mat-form-field>
+
+      </div>
+
+      <h3 class="mt-section">Dados da Locação</h3>
+      <div class="grid-layout">
+
+        <mat-form-field appearance="outline" class="col-full gray-field">
+          <mat-label>Veículo</mat-label>
+          <input matInput [value]="v.descricao + ' - ' + v.placa" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="gray-field">
+          <mat-label>Valor Diária</mat-label>
+          <input matInput [value]="v.valorDiaria | currency:'BRL'" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="gray-field">
+          <mat-label>Data de Retirada (Hoje)</mat-label>
+          <input matInput [value]="dataHoje | date:'dd/MM/yyyy'" readonly>
+          <mat-icon matSuffix>event</mat-icon>
+        </mat-form-field>
+
+      </div>
+
+      <hr class="section-divider">
+
+      <h3 class="mt-section">Cupom de Desconto</h3>
+      <div class="grid-layout">
+        
+        <mat-form-field appearance="outline" class="col-full coupon-input-area">
+          <mat-label>Código Promocional (Opcional)</mat-label>
+          <input matInput 
+                 [(ngModel)]="cupomCode" 
+                 (blur)="validarCupom()"
+                 name="cupomCodeModel" 
+                 placeholder="Ex: DESCONTO15">
+          <mat-icon matSuffix>sell</mat-icon>
+          
+          @if (cupomMensagem) {
+              <mat-hint [ngClass]="{'error-message': !cupomValidado}">
+                  {{ cupomMensagem }}
+              </mat-hint>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" class="confirm-btn"
+                (click)="confirmar()" [disabled]="loading()">
+          @if (loading()) { Processando... } @else { CONFIRMAR ALUGUEL }
+        </button>
+      </div>
+    }
+
+  </mat-card>
+</div>

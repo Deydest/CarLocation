@@ -1,0 +1,54 @@
+<div class="page-container">
+  <mat-card class="form-card">
+    
+    <div class="card-header-row">
+      <button mat-icon-button routerLink="/admin/cupons" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ idEdicao ? 'Editar Cupom' : 'Novo Cupom' }}</h1>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      
+      <div class="grid-layout">
+        
+        <mat-form-field appearance="outline" class="col-full">
+          <mat-label>Descrição do Cupom</mat-label>
+          <input matInput formControlName="descricao" placeholder="Ex: Cupom de 10% para novos clientes">
+          <mat-error>Descrição é obrigatória</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Código</mat-label>
+          <input matInput formControlName="codigo" placeholder="Ex: BLACKFRIDAY2025">
+          <mat-icon matSuffix>sell</mat-icon>
+          <mat-error>Código é obrigatório</mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Desconto (%)</mat-label>
+          <input matInput type="number" formControlName="desconto" placeholder="10" min="1" max="100">
+          <span matSuffix>%</span>
+          <mat-error>Obrigatório (1-100)</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Data de Validade</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dataValidade" [min]="minDate">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          
+          <mat-error>Data obrigatória e futura</mat-error>
+        </mat-form-field>
+
+      </div>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading()">
+          {{ idEdicao ? 'ATUALIZAR' : 'CADASTRAR' }}
+        </button>
+      </div>
+    </form>
+
+  </mat-card>
+</div>

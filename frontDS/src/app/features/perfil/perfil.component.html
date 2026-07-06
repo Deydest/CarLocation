@@ -1,0 +1,53 @@
+<div class="container">
+  <mat-card class="profile-card">
+
+    <div class="card-header-row">
+      <button mat-icon-button routerLink="/home" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <div class="header-text">
+        <h1>Meus Dados</h1>
+        <p>Gerencie suas informações pessoais</p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="grid-layout">
+
+        <mat-form-field appearance="outline" class="col-full">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="nome">
+          <mat-error>Nome é obrigatório</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="read-only-field">
+          <mat-label>CPF</mat-label>
+          <input matInput formControlName="cpf" appCpfMask>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nova Senha</mat-label>
+          <input matInput type="password" formControlName="senha" placeholder="******">
+          <mat-hint>Deixe em branco para manter a atual</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Telefone</mat-label>
+          <input matInput formControlName="telefone">
+          <mat-error>Telefone é obrigatório</mat-error>
+        </mat-form-field>
+
+      </div>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="loading()">
+          @if (loading()) { Salvando... } @else { SALVAR }
+        </button>
+      </div>
+
+    </form>
+
+  </mat-card>
+</div>

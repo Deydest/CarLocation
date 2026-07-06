@@ -1,0 +1,89 @@
+<div class="page-container">
+  <mat-card class="form-card">
+
+    <div class="card-header-row">
+
+      <button mat-icon-button routerLink="/veiculos" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <h1>{{ idEdicao ? 'Editar Veículo' : 'Novo Veículo' }}</h1>
+    </div>
+
+    <div class="image-upload-area">
+       </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+       </form>
+
+
+
+
+    <!-- AREA DA IMAGEM (Topo, como no desenho) -->
+    <div class="image-upload-area">
+      @if (previewUrl()) {
+        <img [src]="previewUrl()" class="car-preview">
+      } @else {
+        <div class="placeholder">
+          <mat-icon>directions_car</mat-icon>
+          <span>Sem imagem</span>
+        </div>
+      }
+
+      <!-- Input de arquivo escondido, acionado pelo botão -->
+      <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none">
+
+      <button type="button" mat-stroked-button (click)="fileInput.click()">
+        <mat-icon>upload</mat-icon> Selecionar Foto
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="grid-layout">
+
+        <mat-form-field appearance="outline" class="col-full">
+            <mat-label>Descrição</mat-label>
+             <input matInput formControlName="descricao">
+        </mat-form-field>
+
+
+        <mat-form-field appearance="outline" class="read-only-field">
+            <mat-label>Situação</mat-label>
+            <input matInput 
+                  [value]="form.get('situacao')?.value === 'DISPONIVEL' ? 'Disponível' : 'Alugado'"
+                  readonly>
+            <mat-icon matSuffix>lock</mat-icon>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+            <mat-label>Quilometragem (km)</mat-label>
+            <input matInput 
+                  type="number" 
+                  formControlName="quilometragem" 
+                  placeholder="0"
+                  [readonly]="isReadOnly" [class.read-only-field]="isReadOnly"> <mat-icon matSuffix>speed</mat-icon>
+            <mat-error>Obrigatório e deve ser positivo</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Placa</mat-label>
+          <input matInput formControlName="placa">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Valor da diária</mat-label>
+          <span matPrefix>R$&nbsp;</span>
+          <input matInput type="number" formControlName="valorDiaria">
+        </mat-form-field>
+
+      </div>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="loading()">
+          {{ idEdicao ? 'ATUALIZAR' : 'SALVAR' }}
+        </button>
+      </div>
+    </form>
+
+  </mat-card>
+</div>

@@ -1,0 +1,30 @@
+<div class="home-container">
+
+  <header class="welcome-header">
+    <h1>Bem vindo, <span class="highlight">{{ userName() }}</span></h1>
+    <p class="subtitle">O que você deseja fazer hoje?</p>
+  </header>
+
+  <mat-divider></mat-divider>
+
+  <main class="grid-layout">
+    @for (item of menuItems(); track item.label) {
+
+      <a [routerLink]="item.link" class="card-link">
+        <mat-card matRipple class="menu-card">
+          <mat-card-content class="card-content">
+
+            <div class="icon-circle">
+              <mat-icon>{{ item.icon }}</mat-icon>
+            </div>
+
+            <span class="card-label">{{ item.label }}</span>
+
+          </mat-card-content>
+        </mat-card>
+      </a>
+
+    }
+  </main>
+
+</div>

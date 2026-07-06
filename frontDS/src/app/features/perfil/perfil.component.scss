@@ -1,0 +1,121 @@
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.profile-card {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+
+  // Layout do Header com botão voltar
+  .card-header-row {
+    display: flex;
+    align-items: center; // Alinha ícone e texto verticalmente
+    gap: 16px;
+    margin-bottom: 40px;
+
+    .back-btn {
+      color: #555;
+      background-color: #f5f5f5; // Fundo cinza suave no botão
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: #e0e0e0;
+        color: #000;
+      }
+    }
+
+    .header-text {
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 500;
+        color: #333;
+      }
+      p {
+        margin: 4px 0 0;
+        color: #777;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.col-full {
+  grid-column: 1 / -1;
+}
+
+// --- CORREÇÃO DAS BORDAS E CAMPOS ---
+::ng-deep {
+
+  // 1. Removemos a borda padrão do Angular Material (os retângulos pretos)
+  .mat-mdc-form-field-icon-prefix, .mat-mdc-form-field-icon-suffix, .mdc-notched-outline__leading, .mdc-notched-outline__notch, .mdc-notched-outline__trailing {
+      border: none !important;
+      border-right: none !important;
+  }
+
+  // 2. Aplicamos a NOSSA borda customizada no container principal
+  .mat-mdc-text-field-wrapper {
+    border: 1px solid #ccc !important; // Borda cinza suave
+    border-radius: 12px !important;    // Cantos arredondados
+    background-color: white;
+    padding: 0 16px !important;        // Espaçamento interno lateral
+    height: 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  // 3. Ajuste do Label Flutuante
+  // Como removemos a borda padrão, o label precisa de fundo branco para "cobrir" a linha, se necessário
+  .mat-mdc-floating-label {
+    top: 24px !important; // Ajuste fino da posição
+    background-color: white;
+    padding: 0 4px;
+  }
+
+  // 4. Remove a linha de foco inferior padrão
+  .mat-mdc-form-field-focus-overlay { opacity: 0 !important; }
+
+  // 5. Estilo para o campo ReadOnly (CPF)
+  .read-only-field .mat-mdc-text-field-wrapper {
+    background-color: #e9ecef !important; // Cinza claro
+    border: 1px solid transparent !important;
+  }
+
+  // 6. CORREÇÃO DO HINT (Mensagem cinza)
+  .mat-mdc-form-field-hint {
+    color: #999 !important; // Cinza suave
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+
+  button {
+    min-width: 140px;
+    height: 50px;
+    font-size: 16px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+}

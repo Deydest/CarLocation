@@ -1,0 +1,63 @@
+<div class="page-container">
+  <mat-card class="form-card">
+
+    <div class="card-header-row">
+      <button mat-icon-button routerLink="/home" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Nova Locação</h1>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="grid-layout">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Selecione o Veículo</mat-label>
+          <mat-select formControlName="veiculoId">
+            @for (v of veiculosDisponiveis(); track v.id) {
+              <mat-option [value]="v.id">
+                {{ v.descricao }}
+              </mat-option>
+            }
+          </mat-select>
+          <mat-error>Veículo é obrigatório</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Data de Retirada</mat-label>
+          <input matInput [matDatepicker]="picker1" formControlName="dataRetirada" [min]="minDate">
+          <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+          <mat-error>Data obrigatória</mat-error>
+        </mat-form-field>
+
+      </div>
+
+      @if (veiculoSelecionado(); as veiculo) {
+        <div class="vehicle-preview fade-in">
+
+          <img [src]="veiculo.foto" alt="Foto do veículo"
+               onerror="this.src='assets/sem-foto.png'"> <div class="vehicle-info">
+            <h3>{{ veiculo.descricao }}</h3>
+            <span class="placa">{{ veiculo.placa }}</span>
+
+            <div class="price-tag">
+              <small>Diária</small>
+              <strong>{{ veiculo.valorDiaria | currency:'BRL' }}</strong>
+            </div>
+          </div>
+
+        </div>
+      }
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) { Processando... } @else { RESERVAR }
+        </button>
+      </div>
+
+    </form>
+
+  </mat-card>
+</div>

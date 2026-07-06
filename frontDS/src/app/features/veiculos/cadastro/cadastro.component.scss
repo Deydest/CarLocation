@@ -1,0 +1,121 @@
+.page-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.form-card {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+
+ 
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 16px; 
+    margin-bottom: 24px;
+
+   
+    .back-btn {
+      color: #555;
+      background-color: #f5f5f5; 
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: #e0e0e0; 
+        color: #000;
+      }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 500;
+      color: #333;
+    }
+  }
+}
+
+
+.image-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+
+  .car-preview {
+    width: 300px;
+    height: 180px;
+    object-fit: cover; 
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .placeholder {
+    width: 300px;
+    height: 180px;
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+
+    mat-icon { font-size: 48px; width: 48px; height: 48px; margin-bottom: 8px;}
+  }
+}
+
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.col-full { grid-column: 1 / -1; }
+
+
+::ng-deep {
+  .mat-mdc-text-field-wrapper {
+    border: 1px solid #ccc !important;
+    border-radius: 12px !important;
+    background-color: white;
+    padding: 0 16px !important;
+    height: 56px;
+    display: flex; align-items: center;
+  }
+  .mat-mdc-form-field-icon-prefix, .mat-mdc-form-field-icon-suffix,
+  .mdc-notched-outline__leading, .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing { border: none !important; }
+
+  .mat-mdc-form-field-focus-overlay { display: none; }
+
+  .mat-mdc-floating-label {
+    top: 26px !important;
+    background-color: white;
+    padding: 0 4px;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+
+  button {
+    min-width: 140px;
+    height: 50px;
+    border-radius: 12px;
+  }
+}
+
+::ng-deep .read-only-field {
+    .mat-mdc-text-field-wrapper {
+        background-color: #e9ecef !important; // Fundo cinza suave
+        border: 1px solid transparent !important;
+    }
+}

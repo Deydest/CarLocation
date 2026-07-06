@@ -1,0 +1,112 @@
+// Variáveis locais para facilitar ajustes
+$primary-color: #3f51b5;
+$bg-hover: #f5f7fa;
+$card-border: #e0e0e0;
+
+.home-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.welcome-header {
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 2rem;
+    color: #333;
+    font-weight: 300; // Fonte mais fina para ficar elegante
+    margin-bottom: 8px;
+
+    .highlight {
+      font-weight: 600;
+      color: $primary-color;
+    }
+  }
+
+  .subtitle {
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+// Configuração do Grid Responsivo
+.grid-layout {
+  margin-top: 40px;
+  display: grid;
+  // Cria colunas automáticas com largura mínima de 160px
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+// Estilo do Link (remove sublinhado padrão)
+.card-link {
+  text-decoration: none;
+  display: block;
+  height: 100%; // Garante que o link ocupe a altura toda da célula do grid
+}
+
+// Estilo do Card
+.menu-card {
+  height: 100%;
+  border-radius: 12px;
+  border: 1px solid transparent; // Previne pulo visual no hover
+  transition: all 0.3s ease;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); // Sombra bem suave inicial
+
+  // Efeito ao passar o mouse
+  &:hover {
+    transform: translateY(-5px); // Sobe um pouquinho
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); // Sombra aumenta
+    border-color: rgba($primary-color, 0.2); // Borda sutil azulada
+
+    .icon-circle {
+      background-color: rgba($primary-color, 0.1);
+      color: $primary-color;
+      transform: scale(1.1); // Ícone cresce
+    }
+
+    .card-label {
+      color: $primary-color;
+    }
+  }
+}
+
+// Conteúdo interno do card
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px !important; // !important sobrescreve padrão do Material
+  gap: 16px;
+  height: 100%;
+}
+
+// Círculo em volta do ícone
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #f0f2f5;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.card-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #444;
+  text-align: center;
+  transition: color 0.3s ease;
+}
