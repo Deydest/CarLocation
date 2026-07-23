@@ -97,17 +97,4 @@ public class SecurityConfigurations {
         return new BCryptPasswordEncoder();
     }
 
-    @Bean
-    public CommandLineRunner testPasswordEncoder(PasswordEncoder encoder) {
-        return args -> {
-            String testPassword = "123456";
-            String hashedPassword = encoder.encode(testPassword);
-
-            System.out.println("------------------------------------------");
-            System.out.println("SENHA DE TESTE: " + testPassword);
-            System.out.println("HASH BCrypt VÁLIDO: " + hashedPassword);
-            System.out.println("------------------------------------------");
-        };
-    }
-
 }
